@@ -1,42 +1,9 @@
-# sv
+# Review
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+One of the main requirements is to have people upload MRI scans to the website.
+We have implemented a form using SvelteKit form actions to send the binary data to the server and write it to the filesystem.
 
-## Creating a project
+This form is working perfectly for small size files (up to 200MB), but anything bigger than that starts slowing down the system.
+Even more so when we have multiple people uploading files at the same time. We are expecting NIfTI files to be 400MB or larger. Storage space is not an issue here.
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
-
-```sh
-# recreate this project
-pnpm dlx sv@0.13.0 create --template minimal --types ts --add eslint prettier sveltekit-adapter="adapter:node" --install pnpm ./
-```
-
-## Developing
-
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
-
-```sh
-npm run dev
-
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+What do you think is causing this issue? How would you approach a solution to improve the performance of uploading files?
